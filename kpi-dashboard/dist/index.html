@@ -546,13 +546,23 @@ const GERMAN_MONTHS = [
   "Juli", "August", "September", "Oktober", "November", "Dezember"
 ];
 
+const ENGLISH_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
 function getMonth(dt) {
   const monthName = dt.m.split(" ")[0];
-  const idx = GERMAN_MONTHS.indexOf(monthName);
+
+  let idx = GERMAN_MONTHS.indexOf(monthName);
+  if (idx < 0) {
+    idx = ENGLISH_MONTHS.indexOf(monthName);
+  }
+
   const monthNum = idx >= 0 ? idx + 1 : "?";
   const day = String(dt.d).padStart(2, "0");
   const mm = typeof monthNum === "number" ? String(monthNum).padStart(2, "0") : monthNum;
-  return `${day}.${mm}`;
+  return `${day}.${mm}.`;
 }
 
 // DOM updates
